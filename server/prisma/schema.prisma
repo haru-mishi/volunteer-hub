@@ -1,0 +1,79 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ActivityStatus {
+  OPEN
+  FULL
+  CLOSED
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+model User {
+  id            Int            @id @default(autoincrement())
+  email         String         @unique @db.VarChar(120)
+  passwordHash  String
+  name          String         @db.VarChar(80)
+  phone         String?        @db.VarChar(20)
+  role          Role           @default(USER)
+  createdAt     DateTime       @default(now())
+  registrations Registration[]
+}
+
+/// A user joining an activity. One user can join an activity only once.
+model Registration {
+  id         Int      @id @default(autoincrement())
+  note       String?  @db.VarChar(300)
+  createdAt  DateTime @default(now())
+  userId     Int
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  activityId Int
+  activity   Activity @relation(fields: [activityId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, activityId])
+  @@index([activityId])
+}
+
+model Category {
+  id         Int        @id @default(autoincrement())
+  name       String     @unique @db.VarChar(50)
+  activities Activity[]
+}
+
+model Organization {
+  id         Int        @id @default(autoincrement())
+  name       String     @unique @db.VarChar(120)
+  phone      String?    @db.VarChar(20)
+  activities Activity[]
+}
+
+model Activity {
+  id             Int            @id @default(autoincrement())
+  title          String         @db.VarChar(120)
+  description    String
+  location       String         @db.VarChar(200)
+  province       String         @db.VarChar(50)
+  date           DateTime
+  capacity       Int
+  imageUrl       String?
+  status         ActivityStatus @default(OPEN)
+  categoryId     Int
+  category       Category       @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  organizationId Int
+  organization   Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  registrations  Registration[]
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  @@index([categoryId])
+  @@index([date])
+}

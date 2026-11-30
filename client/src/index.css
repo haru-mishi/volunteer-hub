@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+/* Warm, friendly palette: leaf green + coral + sunshine */
+@plugin "daisyui/theme" {
+  name: "volunteer";
+  default: true;
+  color-scheme: light;
+  --color-base-100: oklch(100% 0 0);
+  --color-base-200: oklch(97.6% 0.008 150);
+  --color-base-300: oklch(93% 0.012 150);
+  --color-base-content: oklch(27% 0.025 255);
+  --color-primary: oklch(58% 0.14 162);
+  --color-primary-content: oklch(99% 0.01 162);
+  --color-secondary: oklch(68% 0.18 32);
+  --color-secondary-content: oklch(99% 0.01 32);
+  --color-accent: oklch(84% 0.15 85);
+  --color-accent-content: oklch(30% 0.06 85);
+  --color-neutral: oklch(30% 0.03 255);
+  --color-neutral-content: oklch(98% 0 0);
+  --color-info: oklch(68% 0.13 235);
+  --color-info-content: oklch(99% 0 0);
+  --color-success: oklch(64% 0.15 152);
+  --color-success-content: oklch(99% 0 0);
+  --color-warning: oklch(80% 0.15 75);
+  --color-warning-content: oklch(30% 0.06 75);
+  --color-error: oklch(62% 0.2 25);
+  --color-error-content: oklch(99% 0 0);
+  --radius-selector: 1rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "volunteer-dark";
+  color-scheme: dark;
+  --color-base-100: oklch(24% 0.02 255);
+  --color-base-200: oklch(20% 0.02 255);
+  --color-base-300: oklch(30% 0.02 255);
+  --color-base-content: oklch(93% 0.01 255);
+  --color-primary: oklch(70% 0.14 162);
+  --color-primary-content: oklch(20% 0.04 162);
+  --color-secondary: oklch(72% 0.17 32);
+  --color-secondary-content: oklch(20% 0.04 32);
+  --color-accent: oklch(84% 0.15 85);
+  --color-accent-content: oklch(25% 0.05 85);
+  --color-neutral: oklch(35% 0.03 255);
+  --color-neutral-content: oklch(95% 0 0);
+  --color-info: oklch(72% 0.12 235);
+  --color-info-content: oklch(20% 0.03 235);
+  --color-success: oklch(70% 0.15 152);
+  --color-success-content: oklch(20% 0.04 152);
+  --color-warning: oklch(80% 0.15 75);
+  --color-warning-content: oklch(25% 0.05 75);
+  --color-error: oklch(68% 0.19 25);
+  --color-error-content: oklch(20% 0.04 25);
+  --radius-selector: 1rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+/* Tailwind's dark: variant follows our daisyUI theme toggle, not the OS setting */
+@custom-variant dark (&:where([data-theme="volunteer-dark"], [data-theme="volunteer-dark"] *));
+
+@theme {
+  --font-sans: "IBM Plex Sans Thai", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Prompt", "IBM Plex Sans Thai", ui-sans-serif, sans-serif;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  .card-title {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+}
