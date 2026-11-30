@@ -10,7 +10,7 @@ export function RouteErrorPage() {
         <div className="text-6xl">😵</div>
         <h1 className="text-2xl font-bold">ขออภัย เกิดข้อผิดพลาด</h1>
         <p className="text-base-content/60">{message}</p>
-        <a href="/" className="btn btn-primary rounded-full">
+        <a href={import.meta.env.BASE_URL} className="btn btn-primary rounded-full">
           กลับหน้าแรก
         </a>
       </div>

@@ -42,6 +42,25 @@ cp .env.example .env          # VITE_API_URL=http://localhost:4000
 npm run dev                   # เปิด http://localhost:5173
 ```
 
+## Deploy (ออนไลน์)
+
+| ส่วน | Host | ที่อยู่ |
+|---|---|---|
+| Frontend | GitHub Pages (deploy อัตโนมัติด้วย GitHub Actions) | https://haru-mishi.github.io/volunteer-hub/ |
+| API + PostgreSQL | Render (free) ผ่าน `render.yaml` | https://volunteer-hub-api.onrender.com |
+
+**Frontend:** ทุกครั้งที่ push ไฟล์ใน `client/` ขึ้น `main` workflow `.github/workflows/deploy-pages.yml` จะ type-check, build แล้ว deploy ให้เอง
+ที่อยู่ API อ่านจาก repo variable `VITE_API_URL` (Settings → Secrets and variables → Actions → Variables)
+
+**Backend (ทำครั้งเดียว):**
+1. สมัคร/ล็อกอิน https://render.com ด้วยบัญชี GitHub
+2. New → **Blueprint** → เลือก repo `volunteer-hub` → Apply
+   Render จะสร้าง PostgreSQL + API, สุ่ม `JWT_SECRET`, รัน migration และ seed ข้อมูลตัวอย่างให้ (seed เฉพาะตอนฐานข้อมูลว่าง)
+3. ถ้า URL ของ API ไม่ใช่ `https://volunteer-hub-api.onrender.com` ให้แก้ค่า `VITE_API_URL` ใน GitHub แล้วรัน workflow ใหม่ (Actions → Deploy client to GitHub Pages → Run workflow)
+
+> แผนฟรีของ Render: API จะ "หลับ" หลังไม่มีคนใช้ 15 นาที การเปิดครั้งแรกหลังจากนั้นใช้เวลาประมาณ 1 นาที
+> (ก่อนอัดวิดีโอเดโม ให้เปิดเว็บทิ้งไว้ก่อนสักครู่) และฐานข้อมูลฟรีมีอายุ 30 วัน
+
 ## บัญชีผู้ใช้และสิทธิ์
 
 | บทบาท | ทำอะไรได้ |

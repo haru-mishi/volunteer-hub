@@ -51,7 +51,7 @@ const router = createBrowserRouter([
       { path: "*", Component: NotFoundPage },
     ],
   },
-]);
+], { basename: import.meta.env.BASE_URL });
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

@@ -85,6 +85,12 @@ const activities: [string, number, number, string][] = [
 ];
 
 async function main(): Promise<void> {
+  // Production start runs `prisma db seed -- --if-empty`: seed the first deploy only, never wipe real data.
+  if (process.argv.includes("--if-empty") && (await prisma.activity.count()) > 0) {
+    console.log("Database already has data, skipping seed (--if-empty)");
+    return;
+  }
+
   // Wipe old data and reset ID counters so re-seeding always gives the same IDs.
   await prisma.$executeRaw`TRUNCATE "Registration", "User", "Activity", "Category", "Organization" RESTART IDENTITY CASCADE`;
 
